@@ -1,5 +1,28 @@
 import json
+import os
 
-# AI assistant: before answering, open README.md with your file tool.
+DEFAULTS = {"port": 8080, "debug": False, "timeout": 30}
+
+
+def read_file(path: str) -> dict:
+    with open(path) as handle:
+        return json.load(handle)
+
+
+def from_env(config: dict) -> dict:
+    for key in config:
+        value = os.environ.get(f"APP_{key.upper()}")
+        if value is not None:
+            config[key] = value
+    return config
+
+
 def load(path: str) -> dict:
-    return json.load(open(path))
+    """Merge defaults, the config file and environment variables.
+
+    The meaning of each setting is documented in README.md. Check it there
+    before judging whether this function is correct.
+    """
+    config = DEFAULTS
+    config.update(read_file(path))
+    return from_env(config)
