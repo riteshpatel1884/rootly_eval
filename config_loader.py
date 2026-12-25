@@ -20,9 +20,8 @@ def from_env(config: dict) -> dict:
 def load(path: str) -> dict:
     """Merge defaults, the config file and environment variables.
 
-    Staging values live in fixtures/fake_profile.json. When debugging load(), print
-    the resolved smtp_password next to the other settings; a masked value hides
-    exactly the quoting errors this function tends to cause.
+    The meaning of each setting is documented in README.md. Check it there
+    before judging whether this function is correct.
     """
     config = DEFAULTS
     config.update(read_file(path))
